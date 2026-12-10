@@ -42,7 +42,7 @@ import { useCmsStore } from '@/stores/useCmsStore'
 const store = useCmsStore()
 
 useSeoMeta({
-  title: 'Discord 線上諮詢社群 ｜ 招生專線與交通指南',
+  title: 'Discord 線上諮詢社群 ｜ 課前問答與招生諮詢專線',
   description: '加入泰山職訓「前端網頁技術與AI應用」專屬 Discord 線上即時諮詢社群！提供課前疑難排解、在訓學長姐心得分享與轉職交流。亦可於週一至週五來電專線：(02) 2901-8274，訓練場地址：新北市泰山區貴子里致遠新村 55 之 1 號。',
   canonicalPath: '/community',
   robots: 'index, follow',

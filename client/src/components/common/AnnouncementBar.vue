@@ -66,11 +66,16 @@ const hasActiveAdmission = computed(() => {
   return activeBatches.value.length > 0
 })
 
+const DEFAULT_ANNOUNCEMENTS = new Set([
+  '🔥 115 年度第 1 期熱烈招生中！待業民眾享全額免費受訓與生活津貼補助！',
+  '🔥 第 1 期熱烈招生中！待業民眾享全額免費受訓與生活津貼補助！',
+  '第 1 期招生中 ｜ 待業民眾可申請全額免費受訓與生活津貼',
+])
+
 const dynamicAnnouncementText = computed(() => {
   const customText = store.settings?.announcement_text?.trim()
-  const defaultAnnouncement = '🔥 115 年度第 1 期熱烈招生中！待業民眾享全額免費受訓與生活津貼補助！'
-  // 若管理員在後台明確自訂快訊，100% 優先尊重管理員設定
-  if (customText && customText !== defaultAnnouncement) {
+  // 若管理員在後台明確自訂快訊（非系統預設模板句），100% 優先尊重管理員設定
+  if (customText && !DEFAULT_ANNOUNCEMENTS.has(customText)) {
     return customText
   }
   if (activeBatches.value.length > 0) {

@@ -16,127 +16,61 @@
       <!-- 作品網格清單 (以頁碼 key 驅動平滑淡入淡出轉場) -->
       <Transition name="page-fade" mode="out-in">
         <div id="showcase-cards-grid" :key="currentPage" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <div
-            v-for="(project, index) in displayedProjects"
+          <a
+            v-for="project in displayedProjects"
             :key="project.id"
-            class="showcase-card h-84 perspective-1000 group cursor-pointer rounded-3xl transform-gpu"
-            @click="toggleFlip(project.id)"
+            :href="project.demo_url"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="`開啟 ${project.project_name}（開發者：${project.student_name}）線上 Demo 展示（另開新分頁）`"
+            @click="handleView(project.id)"
+            class="showcase-card card-subsurface-glow group relative h-84 rounded-3xl overflow-hidden bg-slate-900/70 hover:bg-slate-900/90 backdrop-blur-xl border border-slate-800/90 hover:border-cyan-500/40 flex flex-col justify-between shadow-xl shadow-slate-950/60 hover:shadow-cyan-950/40 transition-[border-color,background-color,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none cursor-pointer"
           >
-            <!-- 無障礙：卡片外層僅供滑鼠點擊翻轉；鍵盤與讀屏使用者改由正面的「查看 Demo」按鈕操作，避免互動元素巢狀 -->
-            <!-- 翻轉內層容器 -->
-            <div
-              class="relative w-full h-full duration-500 transform-style-3d transition-transform rounded-3xl shadow-xl"
-              :class="flippedIds.has(project.id) ? 'rotate-y-180' : ''"
-            >
-              <!-- 1. 卡片正面 (對齊全站深色科技主題與極光流光線) -->
-              <div
-                :aria-hidden="flippedIds.has(project.id)"
-                class="card-subsurface-glow absolute inset-0 w-full h-full backface-hidden rounded-3xl overflow-hidden bg-slate-900/70 hover:bg-slate-900/90 backdrop-blur-xl border border-slate-800/90 flex flex-col justify-between shadow-xl shadow-slate-950/60">
-                <!-- 頂部流光光暈線 (Hover 時優雅顯現) -->
-                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20"></div>
+            <!-- 頂部流光光暈線 (Hover 時優雅顯現) -->
+            <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-20"></div>
 
-                <!-- 封面圖片相框 -->
-                <div class="relative h-44 bg-slate-800 overflow-hidden">
-                  <img
-                    v-if="project.cover_image_url && !brokenProjectImages.has(project.id)"
-                    :src="getProjectImageUrl(project)"
-                    :alt="project.image_alt || project.project_name || '學員專題作品成果縮圖'"
-                    loading="lazy"
-                    decoding="async"
-                    @error="handleImgError(project)"
-                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div v-else class="w-full h-full flex items-center justify-center text-4xl bg-gradient-to-br from-slate-800 to-slate-900 text-cyan-400 font-black">
-                    💻
-                  </div>
-
-                  <div class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-sm text-slate-200 font-mono">
-                    👁️ {{ project.view_count }} 次瀏覽
-                  </div>
-                </div>
-
-                <!-- 正面資訊區塊 -->
-                <div class="p-5 flex-1 flex flex-col justify-between relative z-10">
-                  <div>
-                    <h3 class="font-extrabold text-white text-base truncate mb-1 group-hover:text-cyan-300 transition-colors">
-                      {{ project.project_name }}
-                    </h3>
-                    <div class="text-sm text-slate-300 font-medium">
-                      開發者：{{ project.student_name }}
-                    </div>
-                  </div>
-
-                  <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
-                    <span class="text-sm text-slate-300 font-semibold">
-                      {{ project.batch_tag }}
-                    </span>
-                    <button
-                      type="button"
-                      :tabindex="flippedIds.has(project.id) ? -1 : 0"
-                      :aria-expanded="flippedIds.has(project.id)"
-                      :aria-label="`查看 ${project.project_name}（作者 ${project.student_name}）的專案詳情與 Demo 連結`"
-                      @click.stop="toggleFlipAndFocus(project.id, $event, 'a')"
-                      class="text-sm text-cyan-400 font-bold group-hover:translate-x-0.5 transition-transform flex items-center space-x-1 rounded-md focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
-                    >
-                      <span>查看 Demo</span>
-                      <span aria-hidden="true">↷</span>
-                    </button>
-                  </div>
-                </div>
+            <!-- 封面圖片相框 -->
+            <div class="relative h-44 bg-slate-800 overflow-hidden">
+              <img
+                v-if="project.cover_image_url && !brokenProjectImages.has(project.id)"
+                :src="getProjectImageUrl(project)"
+                :alt="project.image_alt || project.project_name || '學員專題作品成果縮圖'"
+                loading="lazy"
+                decoding="async"
+                @error="handleImgError(project)"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div v-else class="w-full h-full flex items-center justify-center text-4xl bg-gradient-to-br from-slate-800 to-slate-900 text-cyan-400 font-black">
+                💻
               </div>
 
-              <!-- 2. 卡片背面 (展示詳細資訊與 Demo 連結，加入滾動防呆保護) -->
-              <div
-                :aria-hidden="!flippedIds.has(project.id)"
-                class="card-subsurface-glow absolute inset-0 w-full h-full backface-hidden rotate-y-180 rounded-3xl p-5 sm:p-6 bg-slate-900/95 backdrop-blur-xl border border-cyan-500/40 flex flex-col justify-between shadow-2xl shadow-cyan-950/60 overflow-y-auto no-scrollbar">
-                <!-- 頂部流光光暈線 -->
-                <div class="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-cyan-400 to-transparent"></div>
-
-                <!-- 角落序號水印 (01~08) -->
-                <div aria-hidden="true" class="absolute -right-2 -bottom-4 text-7xl font-mono font-black text-slate-800/20 group-hover:text-cyan-500/10 transition-colors select-none pointer-events-none">
-                  {{ String(index + 1).padStart(2, '0') }}
-                </div>
-
-                <div class="relative z-10">
-                  <span class="px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 text-sm font-bold">
-                    專案詳情
-                  </span>
-                  <h3 class="text-lg font-extrabold text-white mt-3 mb-1">
-                    {{ project.project_name }}
-                  </h3>
-                  <div class="text-sm text-slate-300 mb-2">
-                    作者：<strong class="text-white">{{ project.student_name }}</strong>
-                  </div>
-                  <div class="text-sm text-slate-300 font-medium">
-                    所屬期別：{{ project.batch_tag }}
-                  </div>
-                </div>
-
-                <div class="space-y-2 pt-2 relative z-10">
-                  <a
-                    :href="project.demo_url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    :tabindex="flippedIds.has(project.id) ? 0 : -1"
-                    :aria-label="`${project.project_name} 線上即時展示 Demo（另開新分頁）`"
-                    @click.stop="handleView(project.id)"
-                    class="w-full py-2.5 rounded-xl text-center font-bold text-sm text-white bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 shadow-md shadow-cyan-500/20 transition-all flex items-center justify-center space-x-1.5 focus-visible:ring-2 focus-visible:ring-white focus:outline-none cursor-pointer"
-                  >
-                    <span>🌐 線上即時展示 (Demo) ↗</span>
-                  </a>
-                  <button
-                    type="button"
-                    :tabindex="flippedIds.has(project.id) ? 0 : -1"
-                    aria-label="返回正面卡片"
-                    @click.stop="toggleFlipAndFocus(project.id, $event, 'button[aria-expanded]')"
-                    class="w-full py-1.5 rounded-xl text-center font-medium text-sm text-slate-300 hover:text-white bg-slate-800/40 hover:bg-slate-800 transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
-                  >
-                    返回正面
-                  </button>
-                </div>
+              <div class="absolute bottom-2 right-2 px-2.5 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-sm text-slate-200 font-mono">
+                👁️ {{ project.view_count }} 次瀏覽
               </div>
             </div>
-          </div>
+
+            <!-- 作品資訊區塊 -->
+            <div class="p-5 flex-1 flex flex-col justify-between relative z-10">
+              <div>
+                <h3 class="font-extrabold text-white text-base truncate mb-1 group-hover:text-cyan-300 transition-colors">
+                  {{ project.project_name }}
+                </h3>
+                <div class="text-sm text-slate-300 font-medium">
+                  開發者：{{ project.student_name }}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between pt-3 border-t border-slate-800/80">
+                <span class="text-sm text-slate-300 font-semibold">
+                  {{ project.batch_tag }}
+                </span>
+                <span class="text-sm text-cyan-400 font-bold group-hover:text-cyan-300 group-hover:translate-x-0.5 transition-all flex items-center space-x-1">
+                  <span>開啟 Demo</span>
+                  <span aria-hidden="true">↗</span>
+                </span>
+              </div>
+            </div>
+          </a>
         </div>
       </Transition>
 
@@ -242,7 +176,6 @@ const props = withDefaults(
 
 const store = useCmsStore()
 const currentPage = ref(1)
-const flippedIds = ref(new Set<number>())
 const brokenProjectImages = ref(new Set<number>())
 const fallbackMap = ref<Record<number, string>>({})
 
@@ -329,24 +262,6 @@ onUnmounted(() => {
   if (scrollTriggerCtx) scrollTriggerCtx.revert()
 })
 
-function toggleFlip(id: number) {
-  if (flippedIds.value.has(id)) {
-    flippedIds.value.delete(id)
-  } else {
-    flippedIds.value.add(id)
-  }
-}
-
-// 鍵盤操作翻轉後，把焦點移到翻轉後可見的那一面，避免焦點停在已隱藏的元素上
-function toggleFlipAndFocus(id: number, event: Event, targetSelector: string) {
-  toggleFlip(id)
-  const card = (event.currentTarget as HTMLElement | null)?.closest('.showcase-card')
-  nextTick(() => {
-    const target = card?.querySelector<HTMLElement>(targetSelector)
-    target?.focus({ preventScroll: true })
-  })
-}
-
 function handleView(id: number) {
   store.trackProjectView(id)
 }
@@ -354,7 +269,6 @@ function handleView(id: number) {
 function goToPage(page: number) {
   if (page < 1 || page > totalPages.value) return
   currentPage.value = page
-  flippedIds.value.clear() // 切換分頁時重置翻轉狀態
   // 平滑滾動至作品牆頂部
   const el = document.getElementById('showcase')
   if (el) {

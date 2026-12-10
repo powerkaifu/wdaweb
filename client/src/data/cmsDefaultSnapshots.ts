@@ -13,13 +13,15 @@ export const defaultSettings: SiteSetting = {
 	site_title: '泰山職訓－前端網頁技術與AI應用',
 	site_logo_url: '',
 	favicon_url: '',
-	seo_description: '從零開始的網頁設計課程，政府自辦待業者完全免費，920小時培訓前端開發工程師職能。',
-	seo_keywords: '前端網頁, AI應用, Vue, 職訓, 泰山職業訓練場, 免費課程, 生活津貼',
+	seo_description:
+		'勞動部勞動力發展署北基宜花金馬分署－泰山職業訓練場「前端網頁技術與AI應用」專班。920 小時實體紮實養成、待業者享 100% 全額免費培訓與每月職訓生活津貼補助，一人一機雙螢幕並提供每月專屬 Claude AI 實戰資源，涵蓋 Vue 3、TypeScript、GSAP 與專題作品集指導。官方諮詢專線：(02) 2901-8274。',
+	seo_keywords:
+		'泰山職訓, 前端網頁技術與AI應用, 泰山職業訓練場, 勞動部職訓, 前端工程師培訓, 網頁設計課程, 免費職訓課程, 職訓生活津貼, 待業者全額免費, Vue3課程, TypeScript職訓, GSAP動畫, Claude AI輔助開發, AI網頁開發, 轉職前端工程師, 台灣就業通',
 	og_image_url: '',
 	gtm_id: '',
 	ga4_measurement_id: 'G-BYR7TFXX2P',
 	announcement_bar_enabled: true,
-	announcement_text: '第 1 期招生中 ｜ 待業民眾可申請全額免費受訓與生活津貼',
+	announcement_text: '🔥 第 1 期熱烈招生中！待業民眾享全額免費受訓與生活津貼補助！',
 	announcement_link: '#batches',
 	discord_server_id: '463880731828158464',
 	discord_channel_id: '',
@@ -45,7 +47,7 @@ export const defaultCarousels: CarouselItem[] = [
 	{
 		id: 2,
 		title: '現代前端框架與 AI 協同開發',
-		subtitle: '一人兩機雙螢幕教學設備 ｜ 打造 AI 應用的優秀作品集 ｜ 跨領域轉職最佳起點',
+		subtitle: '一人一機雙螢幕教學設備 ｜ 打造 AI 應用的優秀作品集 ｜ 跨領域轉職最佳起點',
 		image_url: '',
 		mobile_image_url: '',
 		image_alt: '泰山職訓雙螢幕教室實境',
@@ -126,7 +128,7 @@ export const defaultModules: CurriculumModule[] = [
 		hours: 160,
 		category_tab: '基礎與設計',
 		description:
-			'HTML5 語意化結構、CSS3 現代排版佈局、Bootstrap 響應式框架、RWD 跨裝置自適應設計、VS Code 開發環境配置。',
+			'HTML5 語意化結構、CSS3 現代排版佈局、Bootstrap 與 Tailwind CSS 響應式框架、RWD 跨裝置自適應設計、VS Code 開發環境配置。',
 		sort_order: 2,
 	},
 	{
@@ -155,7 +157,7 @@ export const defaultModules: CurriculumModule[] = [
 		hours: 240,
 		category_tab: '前端核心與框架',
 		description:
-			'JavaScript 核心語法與 ES6+、DOM 原生操作與前端動態互動、RESTful API 非同步資料串接、Git 版本控制與 GitHub 協同開發、Vue.js 漸進式框架與 Pinia 狀態管理。',
+			'JavaScript 核心語法與 ES6+、TypeScript 強型別開發、GSAP 動態互動特效、RESTful API 非同步資料串接、Git 版本控制與 GitHub 協同開發、Vue.js 3 漸進式框架與 Pinia 狀態管理。',
 		sort_order: 5,
 	},
 	{
@@ -329,7 +331,7 @@ export const defaultProjects: StudentProject[] = [
 		batch_tag: "前端專班結訓成果",
 		project_name: "GrowPet",
 		cover_image_url: "./projects/project_36.webp",
-		image_alt: "陳虹靜 - GrowPet",
+		image_alt: "GrowPet - 學員 陳虹靜 專題作品首頁成果",
 		demo_url: "https://bubu5437-ai.github.io/growpet/login",
 		github_url: "",
 		view_count: 0,
@@ -675,19 +677,19 @@ export const defaultTechCards: TechCard[] = [
 	},
 	{
 		id: 2,
-		category_tab: '基礎與排版',
-		tech_name: 'Bootstrap & Tailwind',
+		category_tab: 'UI 與響應式設計',
+		tech_name: 'Bootstrap & Tailwind CSS',
 		icon_url: '',
-		image_alt: 'Bootstrap & Tailwind',
+		image_alt: 'Bootstrap & Tailwind CSS 技術圖標',
 		description: '現代前端 UI 框架、快速建立高質感響應式 (RWD) 介面',
 		sort_order: 2,
 	},
 	{
 		id: 3,
 		category_tab: '視覺與設計',
-		tech_name: 'Adobe Photoshop & AI',
+		tech_name: 'Adobe Photoshop & Illustrator',
 		icon_url: '',
-		image_alt: 'Adobe Photoshop & AI',
+		image_alt: 'Adobe Photoshop & Illustrator 技術圖標',
 		description: '影像處理修圖、Icon 圖示設計與 UI/UX 視覺傳達流程',
 		sort_order: 3,
 	},
@@ -779,7 +781,10 @@ export const defaultFAQs: FAQItem[] = [
 		id: 3,
 		category: '生活津貼',
 		question: '受訓期間可以申請職業訓練生活津貼嗎？申請流程為何？',
-		answer: `符合特定對象資格（如非自願離職者、中高齡待業者、身心障礙者、原住民、低收入戶等），受訓期間每月可申請基本工資 60% 之職業訓練生活津貼，最高補助 6 個月。
+		answer: `符合資格之待業學員，受訓期間每月可依身分別申請職業訓練生活津貼（最長補助 6 個月）：
+
+1. 非自願離職者（就業保險法）：按離職退保前 6 個月平均月投保薪資 60% 發給。
+2. 特定對象失業者（如中高齡、身心障礙者、原住民、低收入戶、獨力負擔家計者等）：按每月最低工資（原基本工資）60% 發給。
 
 ⚠️ 特別提醒（非自願離職者請注意）：欲請領職訓生活津貼之非自願離職勞工，請務必於報名截止日前，先親自前往各地公立就業服務機構（就服站）辦理求職登記並開立「職業訓練推介單」，再行完成報名程序，以確保津貼請領權益！`,
 		sort_order: 3,

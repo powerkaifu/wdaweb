@@ -48,7 +48,7 @@ export const aiChatConversations: QAItem[] = [
   {
     tag: '專題作品',
     question: '結訓時每個人都會有自己的獨立專題作品嗎？',
-    answer: '是的！課程包含完整的專題實作階段。每位學員都會獨立從需求規劃、資料庫設計到前後端雲端部署，完成具備公開網址與 GitHub 原始碼的個人代表作，面試直接秀給主管看！🏆'
+    answer: '是的！課程包含完整的專題實作階段。每位學員都會獨立從需求規劃、資料庫設計到前後端雲端部署，完成具備公開線上展示網址的個人代表作，面試直接秀給主管看！🏆'
   },
   {
     tag: '全端資料庫',
@@ -88,7 +88,7 @@ export const aiChatConversations: QAItem[] = [
   {
     tag: '最新技術棧',
     question: '課程中前端技術棧包含哪些最新工具？',
-    answer: '涵蓋現代前端必備核心：HTML5/CSS3、JavaScript ES6+、Vue 3 Composition API、TypeScript 強型別、Tailwind CSS、Pinia 狀態管理、Vite 建置工具與 Git 版本控制，緊跟當前業界招募主流標準！⚡'
+    answer: '涵蓋現代前端必備核心：HTML5/CSS3、JavaScript ES6+、Vue 3 Composition API、TypeScript 強型別、Tailwind CSS、GSAP 動態特效、Pinia 狀態管理、Vite 建置工具與 Git 版本控制，緊跟當前業界招募主流標準！⚡'
   },
   {
     tag: '出勤與請假規範',
