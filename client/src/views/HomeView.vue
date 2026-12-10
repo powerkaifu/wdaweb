@@ -61,10 +61,7 @@
 			</div>
 		</section>
 
-		<!-- 11. 結訓真實收穫 ｜ 結訓最後帶走的，不只是一張結訓證明 -->
-		<OutcomesSection />
-
-		<!-- 12. 教學環境與設施 ｜ 接下來的半年，在這樣安心專注的環境中學習 -->
+		<!-- 11. 教學環境與設施 ｜ 接下來的半年，在這樣安心專注的環境中學習 -->
 		<FacilitiesSection />
 
 		<!-- 13. 誠懇安心行動召喚：自主決定與三大入口 -->
@@ -119,7 +116,7 @@
 						to="/community"
 						class="w-full sm:w-auto px-6 py-3.5 rounded-2xl text-base font-bold text-slate-300 hover:text-white bg-slate-900/80 hover:bg-slate-800/90 border border-slate-700/80 hover:border-slate-600 transition-all flex items-center justify-center space-x-2"
 					>
-						<span>交通與諮詢</span>
+						<span>Discord 線上諮詢</span>
 					</router-link>
 				</div>
 
@@ -141,7 +138,6 @@ import FacilitiesSection from '@/components/sections/FacilitiesSection.vue'
 import HeroCarousel from '@/components/sections/HeroCarousel.vue'
 import HighlightsSection from '@/components/sections/HighlightsSection.vue'
 import LearningPathSection from '@/components/sections/LearningPathSection.vue'
-import OutcomesSection from '@/components/sections/OutcomesSection.vue'
 import TechStackSection from '@/components/sections/TechStackSection.vue'
 import TracksSection from '@/components/sections/TracksSection.vue'
 import { useSeoMeta } from '@/composables/useSeoMeta'
